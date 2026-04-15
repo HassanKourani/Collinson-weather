@@ -1,0 +1,9 @@
+{
+  "name": "@weather-ranker/backend",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "build": "bun build src/index.ts --outdir dist --target bun",
+    "start": "bun dist/index.js"
+  }
+}
