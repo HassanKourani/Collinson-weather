@@ -8,13 +8,13 @@ import { GraphQLError } from 'graphql';
 import { searchLocations } from '../services/geocoding.ts';
 import { rankWeek } from '../services/scoring/index.ts';
 import { getDailyWeather } from '../services/weather.ts';
-import type { Location } from '../types/index.ts';
+import type { ActivityRankingArgs, Location, SearchLocationsArgs } from '../types/index.ts';
 
 export const resolvers = {
   Query: {
     async searchLocations(
       _parent: unknown,
-      args: { query: string; limit?: number | null },
+      args: SearchLocationsArgs,
     ): Promise<Location[]> {
       try {
         return await searchLocations(args.query, args.limit ?? 5);
@@ -25,11 +25,7 @@ export const resolvers = {
 
     async activityRanking(
       _parent: unknown,
-      args: {
-        latitude: number;
-        longitude: number;
-        locationName?: string | null;
-      },
+      args: ActivityRankingArgs,
     ) {
       const { latitude, longitude, locationName } = args;
 

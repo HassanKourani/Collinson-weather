@@ -85,3 +85,14 @@ export interface ActivityRanking {
   location: Location;
   days: DailyActivityRanking[];
 }
+
+export interface SearchLocationsArgs {
+  query: string;
+  limit?: number | null;
+}
+
+export interface ActivityRankingArgs {
+  latitude: number;
+  longitude: number;
+  locationName?: string | null;
+}
