@@ -3,10 +3,10 @@
 .app {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 24px 80px;
+  padding: 48px 24px 80px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 36px;
 }
 
 .app__header {
@@ -15,10 +15,17 @@
   gap: 8px;
 }
 
+.app__header h1 {
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-warm)));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .app__main {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 36px;
 }
 
 /* ---------- Location search ---------- */
@@ -36,34 +43,47 @@
 
 .location-search__input {
   flex: 1;
-  padding: 10px 14px;
+  padding: 11px 16px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text-h);
-  font-size: 16px;
+  font-size: 15px;
   font-family: inherit;
   outline: none;
-  transition: border-color 0.15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .location-search__input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.location-search__input::placeholder {
+  color: color-mix(in srgb, var(--text) 60%, transparent);
 }
 
 .location-search__form button {
-  padding: 10px 20px;
-  border: 1px solid var(--accent-border);
-  background: var(--accent-bg);
-  color: var(--accent);
-  border-radius: 8px;
+  padding: 11px 22px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
   font-size: 14px;
   font-weight: 500;
-  transition: background 0.15s;
+  letter-spacing: 0.01em;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
 .location-search__form button:not(:disabled):hover {
-  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  background: color-mix(in srgb, var(--accent) 85%, #000);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.location-search__form button:not(:disabled):active {
+  transform: scale(0.98);
 }
 
 .location-search__form button:disabled {
@@ -89,15 +109,16 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-h);
-  border-radius: 8px;
+  border-radius: var(--radius);
   display: flex;
   align-items: baseline;
   gap: 10px;
-  transition: border-color 0.15s, background 0.15s;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
 .location-search__result:hover {
   border-color: var(--accent-border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
 .location-search__result.is-selected {
@@ -119,7 +140,7 @@
 .ranking {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .ranking__header {
@@ -143,12 +164,18 @@
 .day-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: var(--radius-lg);
+  padding: 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
   box-shadow: var(--shadow);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+
+.day-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
 }
 
 .day-card__header {
@@ -160,7 +187,9 @@
 }
 
 .day-card__date {
+  font-family: var(--heading);
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .day-card__weather {
@@ -181,7 +210,8 @@
   color: var(--text);
   font-size: 11px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  font-weight: 500;
 }
 
 .day-card__weather dd {
@@ -231,7 +261,7 @@
 
 .activity-bar__track {
   height: 8px;
-  background: color-mix(in srgb, var(--border) 60%, transparent);
+  background: color-mix(in srgb, var(--border) 70%, transparent);
   border-radius: 999px;
   overflow: hidden;
 }
@@ -239,20 +269,20 @@
 .activity-bar__fill {
   height: 100%;
   border-radius: 999px;
-  transition: width 0.3s ease-out;
+  transition: width 0.4s ease-out;
 }
 
 .activity-bar__fill--excellent {
-  background: var(--r-excellent);
+  background: linear-gradient(90deg, var(--r-excellent), color-mix(in srgb, var(--r-excellent) 80%, #6ee7b7));
 }
 .activity-bar__fill--good {
-  background: var(--r-good);
+  background: linear-gradient(90deg, var(--r-good), color-mix(in srgb, var(--r-good) 80%, #bef264));
 }
 .activity-bar__fill--fair {
-  background: var(--r-fair);
+  background: linear-gradient(90deg, var(--r-fair), color-mix(in srgb, var(--r-fair) 80%, #fcd34d));
 }
 .activity-bar__fill--poor {
-  background: var(--r-poor);
+  background: linear-gradient(90deg, var(--r-poor), color-mix(in srgb, var(--r-poor) 80%, #fca5a5));
 }
 
 .activity-bar__reasons {
@@ -267,6 +297,6 @@
 }
 
 .activity-bar__reasons li::before {
-  content: '· ';
+  content: '\2009\00b7\2009';
   color: var(--text);
 }
